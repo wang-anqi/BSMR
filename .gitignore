@@ -1,0 +1,19 @@
+*.pyc
+__pycache__/
+*.log
+
+# PyTorch files
+*.th
+*.pth
+ 
+# TensorFlow event files
+*.tfevents.*
+*.tfevent.*
+events.out.tfevents.*
+**/models/results/
+ablation/
+results/
+smpe/
+smpe
+mpe
+mpe

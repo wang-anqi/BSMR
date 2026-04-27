@@ -1,0 +1,59 @@
+# VAE Controller配置参数
+vae_controller:
+  # 基础参数
+  n_agents: 3  # 智能体数量
+  n_actions: 5  # 动作空间大小
+  state_dim: 128  # 状态空间维度
+  latent_dim: 64  # 潜在空间维度
+  batch_size: 32  # 批次大小
+  lr_agent_model: 0.001  # VAE学习率
+  total_timesteps: 1000000  # 总训练步数
+  train_interval: 100  # 训练间隔
+  learner_log_interval: 1000  # 日志记录间隔
+  
+  # 对抗智能体相关
+  random_adversary: true  # 是否随机选择对抗智能体
+  agent_adversary: 0  # 默认对抗智能体ID
+  adv_prob: 0.5  # 对抗智能体出现概率
+  victim_interval: 1  # 对抗间隔
+  super_adversary: false  # 是否为超级对手
+  adapt_adversary: true  # 是否自适应选择对抗智能体
+
+  # 信念网络参数
+  use_belief: true  # 是否使用信念网络
+  lambda_belief_loss: 0.1  # 信念损失权重
+  use_hard_belief: false  # 是否使用硬信念
+  hard_belief_thres: 0.8  # 硬信念阈值
+  hard_belief_weight: 0.5  # 硬信念损失权重
+  use_belief_consistency: true  # 是否使用信念一致性
+  consistency_weight: 0.1  # 一致性损失权重
+
+  # VAE训练参数
+  agent_epochs: 100  # 训练轮数
+  agent_vae_batch_size: 64  # VAE批次大小
+  lambda_rec: 1.0  # 重构损失权重
+  lambda_kl_loss_obs: 0.1  # KL散度损失权重
+  lambda_aux_loss: 0.1  # 辅助任务损失权重
+  actions_loss_lambda: 0.1  # 动作预测损失权重
+
+  # 过滤器参数
+  use_w: true  # 是否使用过滤器
+  w_upd: true  # 是否更新过滤器
+  period_filter_update: 100  # 过滤器更新间隔
+  l2_lambda: 0.001  # L2正则化系数
+  lr_filter: 0.001  # 过滤器学习率
+
+  # 其他参数
+  use_actions: true  # 是否使用动作信息
+  use_rewards: true  # 是否使用奖励信息
+  use_aux: true  # 是否使用辅助任务
+  use_detach: true  # 是否分离梯度
+  save_period: 10000  # 模型保存间隔
+
+  # 内在奖励参数
+  z_rew_coeff: 0.1  # 潜在空间奖励系数
+  obs_rew_coeff: 0.1  # 观察空间奖励系数
+  true_rew_coeff: 1.0  # 真实奖励系数
+
+  # 设备配置
+  device: "cuda"  # 运行设备(cuda/cpu)
